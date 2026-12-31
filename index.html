@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lavanya Yog &amp; Fitness Studio — Adajan, Surat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM — Calm Botanical Yoga Sanctuary
+       Warm Sand Linen · Deep Eucalyptus Moss · Muted Terracotta Clay
+       Zero calculators, zero demo bars, zero AI glow blobs
+       ============================================================ */
+    :root {
+      --sand: #F7F3EC;
+      --ivory: #FDFBF7;
+      --moss: #263A30;
+      --moss-deep: #1B2A23;
+      --moss-soft: #E9EFEA;
+      --clay: #B0674A;
+      --clay-dark: #935238;
+      --clay-soft: #F4E7E0;
+      --ink: #222B26;
+      --ink-2: #58635C;
+      --ink-3: #838E87;
+      --line: #E3DDD2;
+      --line-dark: #CFC7B9;
+      --wa: #1A8B4B;
+      --serif: 'Lora', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --r: 14px;
+      --r-lg: 22px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      background: var(--sand);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Zero horizontal overflow on grid items */
+    .hero-grid > *, .prac-grid > *, .sanc-grid > *, .trial-grid > *, .rev-grid > *, .foot-grid > * { min-width: 0; }
+
+    /* Bulletproof container (padding never overridden by child widths) */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin-inline: auto;
+      padding-inline: 28px;
+    }
+
+    /* ============================================================
+       HEADER — Clean, Calm, Single Line Even at 320px
+       ============================================================ */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 243, 236, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .lotus {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--clay);
+      color: var(--moss);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--moss-deep);
+      white-space: nowrap;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clay);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .nav-links a:hover { color: var(--moss-deep); }
+    .nav-cta {
+      background: var(--moss);
+      color: var(--ivory);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .nav-cta:hover { background: var(--clay); }
+
+    /* ============================================================
+       HERO — Serene Split Layout (Fits Above the Fold on 1366x768!)
+       ============================================================ */
+    .hero {
+      padding: 36px 0 46px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--moss-soft);
+      color: var(--moss);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.3rem, 4.4vw, 3.7rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 16px;
+      color: var(--moss-deep);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--clay);
+      font-weight: 400;
+    }
+    .hero-lead {
+      font-size: 15.5px;
+      color: var(--ink-2);
+      max-width: 470px;
+      margin: 0 0 26px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-moss { background: var(--moss); color: var(--ivory); }
+    .btn-moss:hover { background: var(--moss-deep); }
+    .btn-line { background: transparent; color: var(--moss-deep); border-color: var(--line-dark); }
+    .btn-line:hover { border-color: var(--moss); }
+    .btn-wa { background: var(--wa); color: #FFFFFF; }
+    .btn-wa:hover { background: #14713C; }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-dark);
+    }
+    .h-stat strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--moss-deep);
+      line-height: 1.1;
+    }
+    .h-stat span { font-size: 12px; color: var(--ink-2); }
+
+    .hero-photo-wrap {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3.15;
+      max-height: 440px;
+      width: 100%;
+      background: #E8E2D7;
+      border: 1px solid var(--line);
+    }
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* ============================================================
+       SECTIONS
+       ============================================================ */
+    section { padding: 72px 0; }
+    .bg-ivory { background: var(--ivory); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--clay);
+      margin-bottom: 8px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+      font-weight: 500;
+      line-height: 1.12;
+      margin: 0;
+      color: var(--moss-deep);
+    }
+    .sec-sub {
+      color: var(--ink-2);
+      font-size: 14.5px;
+      max-width: 420px;
+      margin: 0;
+    }
+
+    /* ============================================================
+       PRACTICES (6 UNIQUE CARDS — 3×2)
+       ============================================================ */
+    .prac-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .p-card {
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s;
+    }
+    .p-card:hover { transform: translateY(-3px); border-color: var(--clay); }
+    .p-img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #E8E2D7;
+    }
+    .p-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; transition: transform 0.45s ease; }
+    .p-card:hover .p-img img { transform: scale(1.03); }
+    .p-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .p-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clay); margin-bottom: 5px; }
+    .p-body h3 { margin: 0 0 7px; font-family: var(--serif); font-size: 21px; font-weight: 500; color: var(--moss-deep); line-height: 1.2; }
+    .p-body p { margin: 0 0 16px; font-size: 13.5px; color: var(--ink-2); flex: 1; }
+    .p-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .p-foot button {
+      background: none;
+      border: none;
+      padding: 0;
+      font-weight: 700;
+      color: var(--moss);
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .p-foot button:hover { color: var(--clay); }
+
+    /* ============================================================
+       INTERACTIVE BATCH TIMETABLE
+       ============================================================ */
+    .tt-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .tt-tab {
+      background: transparent;
+      border: 1px solid var(--line-dark);
+      color: var(--ink-2);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tt-tab.active { background: var(--moss); color: var(--ivory); border-color: var(--moss); }
+
+    .tt-list {
+      border-top: 1px solid var(--line-dark);
+    }
+    .tt-row {
+      display: grid;
+      grid-template-columns: 165px 1.2fr 1fr 145px auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 12px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.15s;
+    }
+    .tt-row:hover { background: var(--sand); }
+    .tt-time { font-weight: 700; font-size: 14px; color: var(--moss-deep); }
+    .tt-class { font-family: var(--serif); font-size: 19px; color: var(--ink); }
+    .tt-focus { font-size: 13px; color: var(--ink-2); }
+    .tt-level {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--moss-soft);
+      color: var(--moss);
+      justify-self: start;
+    }
+    .tt-btn {
+      background: transparent;
+      border: 1px solid var(--moss);
+      color: var(--moss);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tt-btn:hover { background: var(--moss); color: var(--ivory); }
+
+    /* ============================================================
+       SANCTUARY BAND (Moss Green)
+       ============================================================ */
+    .sanctuary {
+      background: var(--moss);
+      color: var(--ivory);
+      padding: 64px 0;
+    }
+    .sanc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .sanctuary .kicker { color: #DFB5A1; }
+    .sanctuary h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      font-weight: 500;
+      margin: 0 0 14px;
+      color: #FFFFFF;
+      line-height: 1.14;
+    }
+    .sanctuary p { margin: 0 0 22px; color: rgba(253,251,247,0.8); font-size: 15px; max-width: 520px; }
+    .sanc-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sanc-points li {
+      border-left: 2px solid #DFB5A1;
+      padding-left: 12px;
+      font-size: 13.5px;
+      color: rgba(253,251,247,0.92);
+    }
+    .sanc-points li small { display: block; color: rgba(253,251,247,0.65); font-size: 12px; }
+    .sanc-photo {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .sanc-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ============================================================
+       TRIAL BOOKING FORM
+       ============================================================ */
+    .trial-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .info-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+      border-top: 1px solid var(--line-dark);
+    }
+    .info-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .info-list li strong { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--clay); margin-bottom: 3px; }
+    .form-box {
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 32px;
+    }
+    .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fld { display: flex; flex-direction: column; gap: 5px; }
+    .fld-full { grid-column: 1 / -1; }
+    .fld label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+    .fld input, .fld select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line-dark);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #FFFFFF;
+      color: var(--ink);
+      outline: none;
+    }
+    .fld input:focus, .fld select:focus { border-color: var(--moss); }
+
+    /* ============================================================
+       REVIEWS & FOOTER
+       ============================================================ */
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .rev-card {
+      background: var(--sand);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 24px;
+    }
+    .stars { color: var(--clay); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+    .rev-card p { margin: 0 0 14px; font-family: var(--serif); font-size: 15px; font-style: italic; color: var(--ink); }
+    .rev-card strong { font-size: 13px; color: var(--moss-deep); }
+    .rev-card span { display: block; font-size: 11.5px; color: var(--ink-3); }
+
+    footer {
+      background: var(--moss-deep);
+      color: rgba(253,251,247,0.78);
+      padding: 52px 0 28px;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    footer h4 { font-family: var(--serif); font-size: 19px; font-weight: 500; color: #FFFFFF; margin: 0 0 10px; }
+    footer p, footer li { font-size: 13.5px; margin: 0 0 6px; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 20px; font-size: 12px; color: rgba(253,251,247,0.55); }
+
+    /* Modal */
+    .overlay { position: fixed; inset: 0; background: rgba(27,42,35,0.52); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .modal { position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: 16px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .modal.open { opacity: 1; pointer-events: auto; }
+    .modal-box { background: #ECE5DD; width: min(440px, 100%); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
+    .modal-head { background: #075E54; color: #FFFFFF; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .wa-bubble { margin: 16px; background: #DCF8C6; padding: 13px 15px; border-radius: 12px 4px 12px 12px; font-size: 13px; white-space: pre-wrap; color: #1A1A1A; max-height: 280px; overflow-y: auto; }
+    .modal-actions { padding: 0 16px 16px; display: flex; gap: 8px; }
+    .modal-actions .btn { flex: 1; padding: 11px 14px; font-size: 13px; }
+
+    /* ============================================================
+       RESPONSIVE (320px – 1024px)
+       ============================================================ */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-grid, .sanc-grid, .trial-grid { grid-template-columns: 1fr; gap: 28px; }
+      .prac-grid, .rev-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .tt-row { grid-template-columns: 1fr auto; gap: 6px 12px; padding: 16px 4px; }
+      .tt-focus { grid-column: 1 / -1; }
+      .tt-level { grid-row: 1; grid-column: 2; justify-self: end; }
+      .tt-btn { grid-column: 1 / -1; justify-self: start; margin-top: 6px; }
+      .foot-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding-inline: 16px; }
+      .nav { height: 58px; gap: 10px; }
+      .lotus { width: 30px; height: 30px; }
+      .brand-name { font-size: 18px; }
+      .brand-sub { display: none; }
+      .nav-cta { padding: 8px 13px; font-size: 11.5px; }
+      .hero { padding: 24px 0 34px; }
+      .hero h1 { font-size: clamp(2rem, 8.8vw, 2.55rem); }
+      .hero-lead { font-size: 14.5px; margin-bottom: 20px; }
+      .btn-row .btn { width: 100%; }
+      .hero-stats { gap: 18px; justify-content: space-between; }
+      .h-stat strong { font-size: 19px; }
+      section { padding: 48px 0; }
+      .sec-head { margin-bottom: 22px; }
+      .prac-grid, .rev-grid { grid-template-columns: 1fr; }
+      .tt-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+      .tt-tabs::-webkit-scrollbar { display: none; }
+      .tt-tab { flex-shrink: 0; font-size: 12.5px; padding: 7px 14px; }
+      .sanc-points { grid-template-columns: 1fr; }
+      .form-box { padding: 22px 16px; }
+      .f-grid { grid-template-columns: 1fr; }
+      .modal-actions { flex-direction: column; }
+    }
+    @media (max-width: 360px) {
+      .brand-name { font-size: 16.5px; }
+      .nav-cta { padding: 7px 11px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="lotus" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c2 3.5 3.5 7 0 11-3.5-4-2-7.5 0-11z"/><path d="M12 14c3.5-1.5 6.5-1 8 2-3 2-6.5 1.5-8-2z"/><path d="M12 14c-3.5-1.5-6.5-1-8 2 3 2 6.5 1.5 8-2z"/><path d="M5 19c4.5-1 9.5-1 14 0"/></svg>
+        </span>
+        <span>
+          <span class="brand-name">Lavanya Yog</span>
+          <span class="brand-sub">Yoga &amp; Fitness · Adajan</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#practices">Practices</a>
+        <a href="#timetable">Batch Schedule</a>
+        <a href="#studio">Sanctuary</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+      <a href="#trial" class="nav-cta">Book Trial</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">5.0★ Rated · 150+ Reviews · Raj Victoria, Adajan</div>
+          <h1>Move gently.<br />Breathe <em>deeper</em>.<br />Feel stronger.</h1>
+          <p class="hero-lead">
+            A calm, welcoming yoga and holistic fitness studio on New Pal Lake Road — offering small guided batches with real personal attention for every age and level.
+          </p>
+          <div class="btn-row">
+            <a href="#trial" class="btn btn-moss">Book a Trial Class</a>
+            <a href="#timetable" class="btn btn-line">View Batch Schedule</a>
+          </div>
+          <div class="hero-stats">
+            <div class="h-stat"><strong>5.0★</strong><span>150+ Local Reviews</span></div>
+            <div class="h-stat"><strong>Small Batches</strong><span>Personal guidance</span></div>
+            <div class="h-stat"><strong>6 AM – 8:30 PM</strong><span>Morning &amp; Evening</span></div>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <img src="assets/hero-yoga.jpg" alt="Peaceful sunlit yoga practice at Lavanya Yog Adajan Surat" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Unique Practices -->
+  <section id="practices">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Our Offerings</div>
+          <h2 class="sec-title">Practices for Body &amp; Mind</h2>
+        </div>
+        <p class="sec-sub">Thoughtfully paced sessions combining traditional yogic wisdom with modern functional fitness.</p>
+      </div>
+      <div class="prac-grid" id="pracGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Batch Timetable -->
+  <section id="timetable" class="bg-ivory">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Daily Schedule</div>
+          <h2 class="sec-title">Morning &amp; Evening Batches</h2>
+        </div>
+        <p class="sec-sub">Choose a slot that fits your routine — tap Reserve Seat to pre-fill your trial inquiry on WhatsApp.</p>
+      </div>
+      <div class="tt-tabs" id="ttTabs"></div>
+      <div class="tt-list" id="ttList"></div>
+    </div>
+  </section>
+
+  <!-- Sanctuary Band -->
+  <div class="sanctuary" id="studio">
+    <div class="container">
+      <div class="sanc-grid">
+        <div>
+          <div class="kicker">The Adajan Space</div>
+          <h2>A Quiet Corner in New Pal Lake Road</h2>
+          <p>
+            Unlike noisy commercial gyms, Lavanya Yog is designed to feel unhurried, clean, and encouraging — whether it is your very first downward dog or your daily hour of stillness.
+          </p>
+          <ul class="sanc-points">
+            <li>Personal Attention<small>Posture cues every session</small></li>
+            <li>All Ages Welcome<small>Students, professionals &amp; seniors</small></li>
+            <li>Clean &amp; Airy Studio<small>Sanitized calm practice floor</small></li>
+            <li>Beginner-Friendly<small>Modifications for stiffness &amp; pain</small></li>
+          </ul>
+        </div>
+        <div class="sanc-photo">
+          <img src="assets/studio-sanctuary.jpg" alt="Calm yoga studio meditation environment" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trial Class Booking -->
+  <section id="trial">
+    <div class="container">
+      <div class="trial-grid">
+        <div>
+          <div class="kicker">First Class</div>
+          <h2 class="sec-title" style="margin-bottom:12px;">Reserve Your Trial Session</h2>
+          <p style="color:var(--ink-2);margin:0;">Send us a quick note below — our studio team will confirm open seats and fee options directly on WhatsApp.</p>
+          <ul class="info-list">
+            <li><strong>Studio Address</strong>Shop No. 248, Raj Victoria, New Pal Lake Road, Adajan Gam, Surat – 394510</li>
+            <li><strong>Direct Phone / WhatsApp</strong>+91 78178 50180</li>
+            <li><strong>Hours</strong>Monday – Friday: 6:00 AM – 8:30 PM · Weekend slots on request</li>
+          </ul>
+        </div>
+
+        <div class="form-box">
+          <div class="f-grid">
+            <div class="fld">
+              <label for="fName">Your Name</label>
+              <input id="fName" type="text" placeholder="e.g. Kinjal Shah" />
+            </div>
+            <div class="fld">
+              <label for="fPhone">WhatsApp Number</label>
+              <input id="fPhone" type="tel" placeholder="+91 98XXX XXXXX" />
+            </div>
+            <div class="fld fld-full">
+              <label for="fPractice">Preferred Practice</label>
+              <select id="fPractice">
+                <option>Hatha &amp; Alignment Yoga</option>
+                <option>Vinyasa Flow &amp; Flexibility</option>
+                <option>Pranayama &amp; Meditation</option>
+                <option>Power Yoga &amp; Core Fitness</option>
+                <option>Women’s &amp; Prenatal Wellness</option>
+                <option>Personal 1-on-1 Therapy</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="fBatch">Preferred Batch</label>
+              <select id="fBatch">
+                <option>6:00 AM – 7:00 AM</option>
+                <option>7:15 AM – 8:15 AM</option>
+                <option>8:30 AM – 9:30 AM</option>
+                <option>10:30 AM – 11:30 AM (Ladies)</option>
+                <option>5:30 PM – 6:30 PM</option>
+                <option>7:00 PM – 8:00 PM</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="fLevel">Experience Level</label>
+              <select id="fLevel">
+                <option>Complete Beginner</option>
+                <option>Practiced Occasionally</option>
+                <option>Regular Practitioner</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-wa" style="width:100%;margin-top:18px;" id="bookTrialBtn" type="button">Request Trial on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="bg-ivory">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Community Voices</div>
+          <h2 class="sec-title">5.0★ Across 150+ Reviews</h2>
+        </div>
+        <p class="sec-sub">What students across Adajan and Pal share about practicing at Lavanya Yog &amp; Fitness Studio.</p>
+      </div>
+      <div class="rev-grid">
+        <div class="rev-card"><div class="stars">★★★★★</div><p>“Such a peaceful vibe and genuinely caring instructors. Every posture is corrected gently so even beginners feel safe.”</p><strong>Mitali P. <span>New Pal Lake Road · Regular Student</span></strong></div>
+        <div class="rev-card"><div class="stars">★★★★★</div><p>“My flexibility and back stiffness improved so much in just two months. Very clean studio and flexible morning batches.”</p><strong>Dhruv K. <span>Adajan Gam · Morning Batch</span></strong></div>
+        <div class="rev-card"><div class="stars">★★★★★</div><p>“Best yoga place in Adajan — friendly environment, personal attention, and balanced mix of pranayama and fitness.”</p><strong>Neha V. <span>Pal, Surat · Evening Batch</span></strong></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h4>Lavanya Yog &amp; Fitness Studio</h4>
+          <p>Shop No. 248, Raj Victoria, New Pal Lake Road, Adajan Gam, Adajan, Surat, Gujarat — 394510</p>
+          <p style="color:#DFB5A1;font-weight:600;margin-top:8px;">Phone / WhatsApp: +91 78178 50180</p>
+        </div>
+        <div>
+          <h4>Timings</h4>
+          <ul>
+            <li>Morning: 6:00 AM – 11:30 AM</li>
+            <li>Evening: 5:00 PM – 8:30 PM</li>
+            <li>Trial classes by prior message</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#practices">Practices</a></li>
+            <li><a href="#timetable">Batch Schedule</a></li>
+            <li><a href="#studio">Sanctuary</a></li>
+            <li><a href="#trial">Book Trial</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Lavanya Yog &amp; Fitness Studio, Adajan, Surat.</span>
+        <span>Website Concept · Vaibhav Bhatt</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Modal -->
+  <div class="overlay" id="overlay"></div>
+  <div class="modal" id="waModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><strong style="display:block;font-size:14px;">Lavanya Yog · WhatsApp</strong><small style="opacity:.8;">+91 78178 50180</small></div>
+        <button id="closeModal" type="button" style="background:rgba(255,255,255,0.18);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;">&times;</button>
+      </div>
+      <div class="wa-bubble" id="waText"></div>
+      <div class="modal-actions">
+        <button class="btn btn-moss" id="copyBtn" type="button">Copy Message</button>
+        <a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUM = "917817850180";
+
+    const PRACTICES = [
+      { tag: "Foundation", name: "Hatha & Alignment Yoga", dur: "60 min · All Levels", img: "assets/prac-hatha.jpg", desc: "Classical postures held with mindful breath to build joint stability, balance, and deep body awareness." },
+      { tag: "Flow", name: "Vinyasa Flow & Flexibility", dur: "60 min · Moderate", img: "assets/prac-vinyasa.jpg", desc: "Smooth breath-led sequences that improve mobility, circulation, and graceful full-body strength." },
+      { tag: "Breathwork", name: "Pranayama & Meditation", dur: "45 min · Gentle", img: "assets/prac-pranayama.jpg", desc: "Guided breathing practices and quiet stillness to ease stress, improve sleep, and calm the mind." },
+      { tag: "Strength", name: "Power Yoga & Core Fitness", dur: "60 min · Active", img: "assets/prac-power.jpg", desc: "Energizing bodyweight flows designed for stamina, toning, and sustainable weight management." },
+      { tag: "Care", name: "Women’s & Prenatal Wellness", dur: "50 min · Gentle", img: "assets/prac-prenatal.jpg", desc: "Supportive mobility, pelvic floor care, and hormone-friendly sequences in a comfortable group." },
+      { tag: "Private", name: "Personal 1-on-1 Therapy", dur: "60 min · Custom", img: "assets/prac-personal.jpg", desc: "Individual attention tailored for back stiffness, injury recovery, seniors, or specific goals." },
+    ];
+
+    document.getElementById("pracGrid").innerHTML = PRACTICES.map((p) => `
+      <article class="p-card">
+        <div class="p-img"><img src="${p.img}" alt="${p.name}" loading="lazy" /></div>
+        <div class="p-body">
+          <div class="p-tag">${p.tag}</div>
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="p-foot">
+            <span>${p.dur}</span>
+            <button type="button" onclick="selectPractice('${p.name}')">Try This Class →</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+
+    const BATCHES = [
+      { period: "Morning", time: "6:00 AM – 7:00 AM", name: "Sunrise Hatha & Pranayama", focus: "Alignment, breathing & morning energy", level: "All Levels" },
+      { period: "Morning", time: "7:15 AM – 8:15 AM", name: "Power Yoga & Core Flow", focus: "Strength, toning & stamina", level: "Active" },
+      { period: "Morning", time: "8:30 AM – 9:30 AM", name: "Gentle Mobility & Flexibility", focus: "Stiffness relief & calm stretching", level: "Beginner" },
+      { period: "Ladies / Mid-Day", time: "10:30 AM – 11:30 AM", name: "Women’s Wellness Batch", focus: "Hormonal balance, core & stress relief", level: "All Levels" },
+      { period: "Evening", time: "5:30 PM – 6:30 PM", name: "Vinyasa Flow & Posture", focus: "Full-body flow after work", level: "All Levels" },
+      { period: "Evening", time: "7:00 PM – 8:00 PM", name: "Unwind Yoga & Meditation", focus: "Deep stretch, breathwork & rest", level: "Gentle" },
+    ];
+
+    let activePeriod = "All";
+    function renderTimetable() {
+      const tabs = ["All", "Morning", "Ladies / Mid-Day", "Evening"];
+      document.getElementById("ttTabs").innerHTML = tabs
+        .map((t) => `<button type="button" class="tt-tab ${t === activePeriod ? "active" : ""}" onclick="activePeriod='${t}';renderTimetable()">${t}</button>`).join("");
+      const list = activePeriod === "All" ? BATCHES : BATCHES.filter((b) => b.period === activePeriod);
+      document.getElementById("ttList").innerHTML = list.map((b) => `
+        <div class="tt-row">
+          <div class="tt-time">${b.time}</div>
+          <div class="tt-class">${b.name}</div>
+          <div class="tt-focus">${b.focus}</div>
+          <span class="tt-level">${b.level}</span>
+          <button type="button" class="tt-btn" onclick="reserveBatch('${b.time}')">Reserve Seat</button>
+        </div>
+      `).join("");
+    }
+
+    function selectPractice(name) {
+      document.getElementById("fPractice").value = name;
+      document.getElementById("trial").scrollIntoView({ behavior: "smooth" });
+    }
+    function reserveBatch(time) {
+      const sel = document.getElementById("fBatch");
+      for (const opt of sel.options) {
+        if (opt.text.startsWith(time)) sel.value = opt.text;
+      }
+      document.getElementById("trial").scrollIntoView({ behavior: "smooth" });
+    }
+
+    let lastMsg = "";
+    function openModal(txt) {
+      lastMsg = txt;
+      document.getElementById("waText").textContent = txt;
+      document.getElementById("waLink").href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(txt)}`;
+      document.getElementById("waModal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("waModal").classList.remove("open");
+      document.getElementById("overlay").classList.remove("open");
+    }
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("overlay").addEventListener("click", closeModal);
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(lastMsg);
+      document.getElementById("copyBtn").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Message", 1500);
+    });
+
+    document.getElementById("bookTrialBtn").addEventListener("click", () => {
+      const name = document.getElementById("fName").value.trim() || "Student";
+      const phone = document.getElementById("fPhone").value.trim() || "Shared on WhatsApp";
+      const practice = document.getElementById("fPractice").value;
+      const batch = document.getElementById("fBatch").value;
+      const level = document.getElementById("fLevel").value;
+      openModal(
+        `Namaste Lavanya Yog team,\nI'd like to inquire about a trial class:\n\n` +
+        `• Name: ${name}\n` +
+        `• Number: ${phone}\n` +
+        `• Practice: ${practice}\n` +
+        `• Preferred Batch: ${batch}\n` +
+        `• Experience: ${level}\n\n` +
+        `Please share seat availability & fee details. Thank you!`
+      );
+    });
+
+    renderTimetable();
+  </script>
+</body>
+</html>
